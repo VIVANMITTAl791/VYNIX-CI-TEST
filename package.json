@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "test": "node tests/test-voice-text.mjs && node tests/test-voice-commands.mjs"
+    "test": "node tests/test-voice-text.mjs && node tests/test-voice-commands.mjs && node tests/test-voice-greeting.mjs"
   },
   "devDependencies": {
     "typescript": "~5.8.3"
