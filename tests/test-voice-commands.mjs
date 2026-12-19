@@ -1,0 +1,21 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import ts from "typescript";
+const source = readFileSync(new URL("../src/voiceCommands.ts", import.meta.url), "utf8");
+const compiled=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ES2022},reportDiagnostics:true});
+assert.equal(compiled.diagnostics?.length||0,0);
+const { interpretVoice }=await import("data:text/javascript;base64,"+Buffer.from(compiled.outputText).toString("base64"));
+for (const [spoken,requireWake,expected] of [
+ ["Hey Vynix open chat",true,{kind:"command",command:"chat"}],
+ ["Hello Vynix settings kholo",true,{kind:"command",command:"settings"}],
+ ["हे विनिक्स रुको",true,{kind:"command",command:"stop"}],
+ ["Hey Vynix GitHub kholo",true,{kind:"command",command:"connect"}],
+ ["Hey Vynix open automations",true,{kind:"command",command:"automations"}],
+ ["Hey Vynix kya haal hai",true,{kind:"text",text:"kya haal hai"}],
+ ["open chat",true,{kind:"wake-missing"}],
+ ["open chat",false,{kind:"command",command:"chat"}],
+ ["Hey Vynix",true,{kind:"wake-missing"}],
+ ["Stop speaking",false,{kind:"command",command:"stop"}],
+ ["Hello Vynix please help",false,{kind:"text",text:"please help"}]
+]) assert.deepEqual(interpretVoice(spoken,requireWake),expected,spoken);
+console.log("Vynix wake-word and voice intent parser: 11 cases passed");
