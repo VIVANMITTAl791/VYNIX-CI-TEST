@@ -1,0 +1,22 @@
+name: Vynix Backend Public Health Smoke
+on:
+  push:
+    paths:
+      - '.github/workflows/backend-health.yml'
+      - 'tests/backend-health.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify deployed backend public health contract
+        env:
+          VYNIX_API_ORIGIN: https://vynix-ai-backend.onrender.com
+        run: python tests/backend-health.py
