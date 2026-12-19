@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <application android:label="CI Wake Compile Only">
+        <service android:name="ai.vynix.owner.WakeService" android:exported="false" android:foregroundServiceType="microphone"/>
+        <activity android:name="ai.vynix.owner.MainActivity" android:exported="false"/>
+    </application>
+</manifest>
