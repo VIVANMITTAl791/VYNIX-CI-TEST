@@ -12,6 +12,8 @@ for (const [spoken,requireWake,expected] of [
  ["Hey Vynix GitHub kholo",true,{kind:"command",command:"connect"}],
  ["Hey Vynix open automations",true,{kind:"command",command:"automations"}],
  ["Hey Vynix kya haal hai",true,{kind:"text",text:"kya haal hai"}],
+ ["Hello",true,{kind:"text",text:"Hello"}],
+ ["नमस्ते",true,{kind:"text",text:"नमस्ते"}],
  ["open chat",true,{kind:"wake-missing"}],
  ["open chat",false,{kind:"command",command:"chat"}],
  ["Hey Vynix",true,{kind:"text",text:"hello"}],
@@ -20,4 +22,4 @@ for (const [spoken,requireWake,expected] of [
  ["Stop speaking",false,{kind:"command",command:"stop"}],
  ["Hello Vynix please help",false,{kind:"text",text:"please help"}]
 ]) assert.deepEqual(interpretVoice(spoken,requireWake),expected,spoken);
-console.log("Vynix wake-word and voice intent parser: 13 cases passed");
+console.log("Vynix wake-word and voice intent parser: 15 cases passed");
