@@ -5,6 +5,11 @@ export type VoiceIntent =
   | { kind: "text"; text: string }
   | { kind: "wake-missing" };
 
+/** Wake-only utterance. Use only inside an explicitly started voice session. */
+export function isWakeOnly(text: string): boolean {
+  return /^(?:hey|hi|hello|हे|हाय|हैलो|हेलो)\s+(?:vynix|विनिक्स|वाइनिक्स|वायनिक्स)[\s,.:!।-]*$/iu.test(text.trim());
+}
+
 export function interpretVoice(text: string, requireWake: boolean): VoiceIntent {
   let phrase = text.trim().replace(/[.!?।]+$/g, "").trim();
   const wake = /^(?:hey|hi|hello|हे|हाय|हैलो|हेलो)\s+(?:vynix|विनिक्स|वाइनिक्स|वायनिक्स)(?=$|[\s,.:!।-])[\s,.:!।-]*/iu;
