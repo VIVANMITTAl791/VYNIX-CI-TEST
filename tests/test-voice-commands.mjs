@@ -4,7 +4,7 @@ import ts from "typescript";
 const source = readFileSync(new URL("../src/voiceCommands.ts", import.meta.url), "utf8");
 const compiled=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ES2022},reportDiagnostics:true});
 assert.equal(compiled.diagnostics?.length||0,0);
-const { interpretVoice }=await import("data:text/javascript;base64,"+Buffer.from(compiled.outputText).toString("base64"));
+const { interpretVoice, isWakeOnly }=await import("data:text/javascript;base64,"+Buffer.from(compiled.outputText).toString("base64"));
 for (const [spoken,requireWake,expected] of [
  ["Hey Vynix open chat",true,{kind:"command",command:"chat"}],
  ["Hello Vynix settings kholo",true,{kind:"command",command:"settings"}],
@@ -23,3 +23,13 @@ for (const [spoken,requireWake,expected] of [
  ["Hello Vynix please help",false,{kind:"text",text:"please help"}]
 ]) assert.deepEqual(interpretVoice(spoken,requireWake),expected,spoken);
 console.log("Vynix wake-word and voice intent parser: 15 cases passed");
+
+for (const [speech,expected] of [
+ ["Hey Vynix",true],
+ ["hey vynix!",true],
+ ["हे विनिक्स",true],
+ ["Hey Vynix open chat",false],
+ ["Hi",false],
+ ["Hey Vynix settings kholo",false],
+]) assert.equal(isWakeOnly(speech),expected,speech);
+console.log("Wake-only activation: 6 cases passed");
