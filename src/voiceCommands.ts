@@ -8,7 +8,13 @@ export type VoiceIntent =
 export function interpretVoice(text: string, requireWake: boolean): VoiceIntent {
   let phrase = text.trim().replace(/[.!?।]+$/g, "").trim();
   const wake = /^(?:hey|hi|hello|हे|हाय|हैलो|हेलो)\s+(?:vynix|विनिक्स|वाइनिक्स|वायनिक्स)(?=$|[\s,.:!।-])[\s,.:!।-]*/iu;
-  if (requireWake && !wake.test(phrase)) return { kind: "wake-missing" };
+  if (requireWake && !wake.test(phrase)) {
+    // A greeting is safe without wake word: the voice UI answers it locally
+    // without contacting an AI provider or performing any device action.
+    if (/^(?:hello|hi|hey|namaste|नमस्ते|हैलो|हेलो)$/iu.test(phrase))
+      return { kind: "text", text: phrase };
+    return { kind: "wake-missing" };
+  }
   phrase = phrase.replace(wake, "").trim();
   if (!phrase) return { kind: "text", text: "hello" }; // Wake-only greeting needs no API.
   const normalized = phrase.toLowerCase().replace(/[.!?।]+$/g, "").trim();
